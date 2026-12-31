@@ -1,25 +1,26 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class TenantRepositoryImpl implements TenantRepository {
 
-    private List<Tenant> tenants = new ArrayList<>();
+    private Map<Integer, Tenant> tenants = new HashMap<>();
 
     @Override
     public void save(Tenant tenant) {
-        tenants.add(tenant);
+
+        int tenantId = tenant.getTenantId();
+
+        if (tenants.containsKey(tenantId)) {
+            throw new IllegalArgumentException(
+                    "Tenant ID already exists"
+            );
+        }
+
+        tenants.put(tenantId, tenant);
     }
 
     @Override
     public Tenant findById(int tenantId) {
-
-        for (Tenant tenant : tenants) {
-
-            if (tenant.getTenantId() == tenantId) {
-                return tenant;
-            }
-        }
-
-        return null;
+        return tenants.get(tenantId);
     }
 }

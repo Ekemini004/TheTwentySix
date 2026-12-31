@@ -1,26 +1,27 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RentAgreementRepositoryImpl
         implements RentAgreementRepository {
 
-    private List<RentAgreement> agreements = new ArrayList<>();
+    private Map<Integer, RentAgreement> agreements = new HashMap<>();
 
     @Override
     public void save(RentAgreement agreement) {
-        agreements.add(agreement);
+
+        int agreementId = agreement.getAgreementId();
+
+        if (agreements.containsKey(agreementId)) {
+            throw new IllegalArgumentException(
+                    "Rent agreement ID already exists"
+            );
+        }
+
+        agreements.put(agreementId, agreement);
     }
 
     @Override
     public RentAgreement findById(int agreementId) {
-
-        for (RentAgreement agreement : agreements) {
-
-            if (agreement.getAgreementId() == agreementId) {
-                return agreement;
-            }
-        }
-
-        return null;
+        return agreements.get(agreementId);
     }
 }

@@ -1,25 +1,26 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
+import java.util.Map;
 
 public class PaymentRepositoryImpl implements PaymentRepository {
 
-    private List<Payment> payments = new ArrayList<>();
+    private Map<Integer, Payment> payments = new HashMap<>();
 
     @Override
     public void save(Payment payment) {
-        payments.add(payment);
+
+        int paymentId = payment.getPaymentId();
+
+        if (payments.containsKey(paymentId)) {
+            throw new IllegalArgumentException(
+                    "Payment ID already exists"
+            );
+        }
+
+        payments.put(paymentId, payment);
     }
 
     @Override
     public Payment findById(int paymentId) {
-
-        for (Payment payment : payments) {
-
-            if (payment.getPaymentId() == paymentId) {
-                return payment;
-            }
-        }
-
-        return null;
+        return payments.get(paymentId);
     }
 }
